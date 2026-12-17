@@ -11,11 +11,19 @@
 	"FOCUS_2S_DESC": "Hits required for Enhanced Focus at Lv 3",
 	"FOCUS_D2S_NAME": "Lv 3 - Focus Modifier (Enhanced)",
 	"FOCUS_D2S_DESC": "Enhanced Focus damage modifier at Lv 3",
+	"FOCUS_BIND_NAME": "Focus Bind",
+	"FOCUS_BIND_DESC": "Expend Focus to bind in place of Silk",
+	"FOCUS_BIND_SILK_COST_NAME": "Focus Bind Silk Cost",
+	"FOCUS_BIND_SILK_COST_DESC": "Amount of Focus to replace 1 Silk thread when using Focus Bind (minimum 1)",
 
 	"SILK_COUNT_NAME": "Silk Count",
 	"SILK_COUNT_DESC": "Increases number of Silk fragments produced",
 	"SILK_VALUE_NAME": "Silk Value",
 	"SILK_VALUE_DESC": "Increases value of Silk fragments (default: 3 fragments = 1 silk)",
+	"SILK_DAMAGE_NAME": "Silk Damage Spawn",
+	"SILK_DAMAGE_DESC": "Number of Silk fragments to spawn after taking damage",
+	"REAPER_MULT_NAME": "Multibinder Multiplier",
+	"REAPER_MULT_DESC": "Multibinder multiplies the duration of 'Reaper Mode'",
 
 	"CRIT_CHANCE_NAME": "Critical Hit Chance",
 	"CRIT_CHANCE_DESC": "Percent chance of a critical hit",
@@ -23,6 +31,8 @@
 	"CRIT_DESC": "Multiplier for damage of a critical hit",
 	"WANDERER_SLOT_NAME": "Extra Red Slot",
 	"WANDERER_SLOT_DESC": "Turns the bottom yellow slot into a red slot",
+	"CRIT_SHIELD_NAME": "Critical Shield",
+	"CRIT_SHIELD_DESC": "While in 'Wanderer Mode', critical hit chance also gives a chance to block damage",
 
 	"POGO_INV_NAME": "Down Slash I-Frames",
 	"POGO_INV_DESC": "Become invulnerable while down-slashin",
@@ -34,6 +44,10 @@
 	"BEAST_POGO_DESC": "Removes forward motion from down slash",
 	"BEAST_UP_NAME": "Up Slash Size",
 	"BEAST_UP_DESC": "Modifier for the size of the up slash",
+	"FURY_DMG_NAME": "Fury Damage",
+	"FURY_DMG_DESC": "Damage modifier from Fury Mode",
+	"FURY_BONUS_TIME_NAME": "Extend Fury Time",
+	"FURY_BONUS_TIME_DESC": "Dealing damage with the Needle extends Fury Mode's duration",
 
 	"BIND_SIZE_NAME": "Tentacle Size",
 	"BIND_SIZE_DESC": "Modifier for the size of the tentacle bind",
@@ -61,6 +75,8 @@
 	"NO_DROP_DESC": "Skips the 'drop' portion of the bind",
 	"SPELL_NEEDLE_NAME": "Spell Needle",
 	"SPELL_NEEDLE_DESC": "Converts needle attacks into Silk Skills",
+	"SHAMAN_SILK_NAME": "Needle Silk",
+	"SHAMAN_SILK_DESC": "Amount of Silk gained from Needle strikes",
 
 	"PUNCH_NAME": "Damage Bonus",
 	"PUNCH_DESC": "Multiplier for damage",
@@ -69,5 +85,14 @@
 	"UNARMED_MOVE_NAME": "Movement Speed Bonus",
 	"UNARMED_MOVE_DESC": "Multiplier for movement speed",
 	"UNARMED_HEAL_NAME": "Passive Healing",
-	"UNARMED_HEAL_DESC": "Time (in seconds) required to regenerate 1 Mask"
+	"UNARMED_HEAL_DESC": "Time (in seconds) required to regenerate 1 Mask",
+
+	"SEA_CHARGE_NAME": "Rend Charge Bonus",
+	"SEA_CHARGE_DESC": "Damage modifier for Charged Rend attacks",
+	"SEA_KEEP_CHARGE_NAME": "Keep Rend Charges",
+	"SEA_KEEP_CHARGE_DESC": "Taking damage doesn't reset the Seafarer Rend Charges",
+	"SEA_CHARGE_COUNT_NAME": "Rend Charge Count",
+	"SEA_CHARGE_COUNT_DESC": "Max number of Rend Charges stored",
+	"SEA_SLOT_NAME": "Extra Blue Slot",
+	"SEA_SLOT_DESC": "Turns the bottom yellow slot into a blue slot"
 }

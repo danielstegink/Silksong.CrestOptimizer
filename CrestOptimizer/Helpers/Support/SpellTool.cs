@@ -2,7 +2,7 @@
 using TeamCherry.Localization;
 using UnityEngine;
 
-namespace CrestOptimizer.Helpers
+namespace CrestOptimizer.Helpers.Support
 {
     internal class SpellTool : ToolItem
     {

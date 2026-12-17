@@ -2,7 +2,7 @@
 using GlobalSettings;
 using HarmonyLib;
 
-namespace CrestOptimizer.Helpers
+namespace CrestOptimizer.Helpers.HeroController_Other
 {
     [HarmonyPatch(typeof(HeroController), "Move")]
     public static class HeroController_Move

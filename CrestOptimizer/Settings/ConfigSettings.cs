@@ -1,4 +1,5 @@
 ﻿using BepInEx.Configuration;
+using HutongGames.PlayMaker;
 using TeamCherry.Localization;
 using UnityEngine;
 
@@ -37,6 +38,16 @@ namespace CrestOptimizer.Settings
         /// The Hunter Crest's Focus 2 damage modifier at Lv 3
         /// </summary>
         public static ConfigEntry<float> focusDamage2S;
+
+        /// <summary>
+        /// Hunter's Crest can use Focus to bind in place of Silk
+        /// </summary>
+        public static ConfigEntry<bool> focusBind;
+
+        /// <summary>
+        /// Number of Focus "points" to spend in place of 1 Silk
+        /// </summary>
+        public static ConfigEntry<int> focusBindSilkCost;
         #endregion
 
         #region Reaper
@@ -46,9 +57,19 @@ namespace CrestOptimizer.Settings
         public static ConfigEntry<int> silkCountMultiplier;
 
         /// <summary>
-        /// The multiplier for value of a Reaper Crest's silk fragment
+        /// The multiplier for value of a Reaper Crest's Silk fragment
         /// </summary>
         public static ConfigEntry<int> silkValueMultiplier;
+
+        /// <summary>
+        /// The number of Silk fragments to spawn when Hornet takes damage
+        /// </summary>
+        public static ConfigEntry<int> damageSilkOrbs;
+
+        /// <summary>
+        /// Extends the length of Reaper time when Multibinder is equipped
+        /// </summary>
+        public static ConfigEntry<float> multibinderMultiplier;
         #endregion
 
         #region Wanderer
@@ -66,6 +87,11 @@ namespace CrestOptimizer.Settings
         /// Whether or not to replace one of Wanderer Crest's yellow slots with a red slot
         /// </summary>
         public static ConfigEntry<bool> replaceTool;
+
+        /// <summary>
+        /// Toggle if Wanderer's Crest gives a shield chance equal to its critical chance
+        /// </summary>
+        public static ConfigEntry<bool> critShield;
         #endregion
 
         #region Beast
@@ -94,18 +120,18 @@ namespace CrestOptimizer.Settings
         /// </summary>
         public static ConfigEntry<Vector3> biggerUpSlash;
 
-        ///// <summary>
-        ///// Replaces down slash
-        ///// </summary>
-        //public static ConfigEntry<bool> newDownSlash;
+        /// <summary>
+        /// Adjusts the damage multiplier of Fury Mode
+        /// </summary>
+        public static ConfigEntry<float> furyDamage;
+
+        /// <summary>
+        /// Dealing damage with the Needle increases Fury Mode's duration
+        /// </summary>
+        public static ConfigEntry<bool> extendFuryTime;
         #endregion
 
         #region Cursed
-        ///// <summary>
-        ///// Enables custom Suicide Bind
-        ///// </summary>
-        //public static ConfigEntry<bool> cursedBind;
-
         ///// <summary>
         ///// Multiplier for getting max masks
         ///// </summary>
@@ -115,6 +141,11 @@ namespace CrestOptimizer.Settings
         /// Damage multiplier when at low health
         /// </summary>
         public static ConfigEntry<float> fotfMultiplier;
+
+        ///// <summary>
+        ///// Enables custom Bind that damages nearby enemies
+        ///// </summary>
+        //public static ConfigEntry<bool> cursedBind;
         #endregion
 
         #region Witch
@@ -159,6 +190,11 @@ namespace CrestOptimizer.Settings
         /// Craft Bind is the default bind
         /// </summary>
         public static ConfigEntry<bool> craftBindDefault;
+
+        ///// <summary>
+        ///// Craft Bind replenishes tools at reduced cost
+        ///// </summary>
+        //public static ConfigEntry<float> craftBindDiscount;
         #endregion
 
         #region Shaman
@@ -171,6 +207,11 @@ namespace CrestOptimizer.Settings
         /// Turns Needle attacks into spell attacks
         /// </summary>
         public static ConfigEntry<bool> spellNail;
+
+        /// <summary>
+        /// Adjusts amount of Silk gained on Needle hit
+        /// </summary>
+        public static ConfigEntry<int> shamanSilkOnHit;
         #endregion
 
         #region Cloakless
@@ -193,6 +234,28 @@ namespace CrestOptimizer.Settings
         /// Time (in seconds) to wait before healing 1 Mask
         /// </summary>
         public static ConfigEntry<float> healTime;
+        #endregion
+
+        #region Seafarer
+        /// <summary>
+        /// Damage multiplier for charged Rend attacks
+        /// </summary>
+        public static ConfigEntry<float> rendChargeBonus;
+
+        /// <summary>
+        /// Taking damage doesn't reset the Seafarer 2 Charges
+        /// </summary>
+        public static ConfigEntry<bool> keepSeaCharges;
+
+        /// <summary>
+        /// Number of Rend Charges produced
+        /// </summary>
+        public static ConfigEntry<int> seaCharges;
+
+        /// <summary>
+        /// Whether or not to replace one of Seafarer Crest's yellow slots with a blue slot
+        /// </summary>
+        public static ConfigEntry<bool> seaReplaceTool;
         #endregion
 #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
@@ -280,6 +343,32 @@ namespace CrestOptimizer.Settings
             {
                 focusDamage2S = config.Bind("Hunter", "FOCUS_D2S_NAME", defaultValueFloat, "FOCUS_D2S_DESC");
             }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "FOCUS_BIND_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "FOCUS_BIND_DESC");
+            bool defaultValueBool = false;
+            if (name.Exists &&
+                description.Exists)
+            {
+                focusBind = config.Bind("Hunter", name, defaultValueBool, description);
+            }
+            else
+            {
+                focusBind = config.Bind("Hunter", "FOCUS_BIND_NAME", defaultValueBool, "FOCUS_BIND_DESC");
+            }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "FOCUS_BIND_SILK_COST_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "FOCUS_BIND_SILK_COST_DESC");
+            int defaulValueInt = 1;
+            if (name.Exists &&
+                description.Exists)
+            {
+                focusBindSilkCost = config.Bind("Hunter", name, defaulValueInt, description);
+            }
+            else
+            {
+                focusBindSilkCost = config.Bind("Hunter", "FOCUS_BIND_SILK_COST_NAME", defaulValueInt, "FOCUS_BIND_SILK_COST_DESC");
+            }
             #endregion
 
             #region Reaper
@@ -307,6 +396,32 @@ namespace CrestOptimizer.Settings
             else
             {
                 silkValueMultiplier = config.Bind("Reaper", "SILK_VALUE_NAME", defaultValueInt, "SILK_VALUE_DESC");
+            }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SILK_DAMAGE_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SILK_DAMAGE_DESC");
+            defaultValueInt = 0;
+            if (name.Exists &&
+                description.Exists)
+            {
+                damageSilkOrbs = config.Bind("Reaper", name, defaultValueInt, description);
+            }
+            else
+            {
+                damageSilkOrbs = config.Bind("Reaper", "SILK_DAMAGE_NAME", defaultValueInt, "SILK_DAMAGE_DESC");
+            }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "REAPER_MULT_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "REAPER_MULT_DESC");
+            defaultValueFloat = 1f;
+            if (name.Exists &&
+                description.Exists)
+            {
+                multibinderMultiplier = config.Bind("Reaper", name, defaultValueFloat, description);
+            }
+            else
+            {
+                multibinderMultiplier = config.Bind("Reaper", "REAPER_MULT_NAME", defaultValueFloat, "REAPER_MULT_DESC");
             }
             #endregion
 
@@ -339,7 +454,7 @@ namespace CrestOptimizer.Settings
 
             name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "WANDERER_SLOT_NAME");
             description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "WANDERER_SLOT_DESC");
-            bool defaultValueBool = false;
+            defaultValueBool = false;
             if (name.Exists &&
                 description.Exists)
             {
@@ -349,8 +464,21 @@ namespace CrestOptimizer.Settings
             {
                 replaceTool = config.Bind("Wanderer", "WANDERER_SLOT_NAME", defaultValueBool, "WANDERER_SLOT_DESC");
             }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "CRIT_SHIELD_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "CRIT_SHIELD_DESC");
+            defaultValueBool = false;
+            if (name.Exists &&
+                description.Exists)
+            {
+                critShield = config.Bind("Wanderer", name, defaultValueBool, description);
+            }
+            else
+            {
+                critShield = config.Bind("Wanderer", "CRIT_SHIELD_NAME", defaultValueBool, "CRIT_SHIELD_DESC");
+            }
             #endregion
-            
+
             #region Beast
             name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "POGO_INV_NAME");
             description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "POGO_INV_DESC");
@@ -417,18 +545,31 @@ namespace CrestOptimizer.Settings
                 biggerUpSlash = config.Bind("Beast", "BEAST_UP_NAME", defaultValueVector3, "BEAST_UP_DESC");
             }
 
-            //name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "BEAST_DOWN_NAME");
-            //description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "BEAST_DOWN_DESC");
-            //defaultValueBool = false;
-            //if (name.Exists &&
-            //    description.Exists)
-            //{
-            //    newDownSlash = config.Bind("Beast", name, defaultValueBool, description);
-            //}
-            //else
-            //{
-            //    newDownSlash = config.Bind("Beast", "New Down Slash", defaultValueBool, "Replaces down slash");
-            //}
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "FURY_DMG_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "FURY_DMG_DESC");
+            defaultValueFloat = 1.25f;
+            if (name.Exists &&
+                description.Exists)
+            {
+                furyDamage = config.Bind("Beast", name, defaultValueFloat, description);
+            }
+            else
+            {
+                furyDamage = config.Bind("Beast", "FURY_DMG_NAME", defaultValueFloat, "FURY_DMG_DESC");
+            }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "FURY_BONUS_TIME_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "FURY_BONUS_TIME_DESC");
+            defaultValueBool = false;
+            if (name.Exists &&
+                description.Exists)
+            {
+                extendFuryTime = config.Bind("Beast", name, defaultValueBool, description);
+            }
+            else
+            {
+                extendFuryTime = config.Bind("Beast", "FURY_BONUS_TIME_NAME", defaultValueBool, "FURY_BONUS_TIME_DESC");
+            }
             #endregion
 
             #region Cursed
@@ -457,6 +598,19 @@ namespace CrestOptimizer.Settings
             {
                 fotfMultiplier = config.Bind("Cursed", "CURSED_FURY_NAME", defaultValueFloat, "CURSED_FURY_DESC");
             }
+
+            //name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "CURSED_BIND_NAME");
+            //description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "CURSED_BIND_DESC");
+            //defaultValueBool = false;
+            //if (name.Exists &&
+            //    description.Exists)
+            //{
+            //    cursedBind = config.Bind("Cursed", name, defaultValueBool, description);
+            //}
+            //else
+            //{
+            //    cursedBind = config.Bind("Cursed", "CURSED_BIND_NAME", defaultValueBool, "CURSED_BIND_DESC");
+            //}
             #endregion
 
             #region Witch
@@ -565,6 +719,19 @@ namespace CrestOptimizer.Settings
             {
                 craftBindDefault = config.Bind("Architect", "CRAFT_DEFAULT_NAME", defaultValueBool, "CRAFT_DEFAULT_DESC");
             }
+
+            //name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "CRAFT_DISCOUNT_NAME");
+            //description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "CRAFT_DISCOUNT_DESC");
+            //defaultValueFloat = 1f;
+            //if (name.Exists &&
+            //    description.Exists)
+            //{
+            //    craftBindDiscount = config.Bind("Architect", name, defaultValueFloat, description);
+            //}
+            //else
+            //{
+            //    craftBindDiscount = config.Bind("Architect", "CRAFT_DISCOUNT_NAME", defaultValueFloat, "CRAFT_DISCOUNT_DESC");
+            //}
             #endregion
 
             #region Shaman
@@ -592,6 +759,19 @@ namespace CrestOptimizer.Settings
             else
             {
                 spellNail = config.Bind("Shaman", "SPELL_NEEDLE_NAME", defaultValueBool, "SPELL_NEEDLE_DESC");
+            }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SHAMAN_SILK_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SHAMAN_SILK_DESC");
+            defaultValueInt = 1;
+            if (name.Exists &&
+                description.Exists)
+            {
+                shamanSilkOnHit = config.Bind("Shaman", name, defaultValueInt, description);
+            }
+            else
+            {
+                shamanSilkOnHit = config.Bind("Shaman", "SHAMAN_SILK_NAME", defaultValueInt, "SHAMAN_SILK_DESC");
             }
             #endregion
 
@@ -646,6 +826,60 @@ namespace CrestOptimizer.Settings
             else
             {
                 healTime = config.Bind("Cloakless", "UNARMED_HEAL_NAME", defaultValueFloat, "UNARMED_HEAL_DESC");
+            }
+            #endregion
+
+            #region Seafarer
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SEA_CHARGE_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SEA_CHARGE_DESC");
+            defaultValueFloat = 1f;
+            if (name.Exists &&
+                description.Exists)
+            {
+                rendChargeBonus = config.Bind("Seafarer", name, defaultValueFloat, description);
+            }
+            else
+            {
+                rendChargeBonus = config.Bind("Seafarer", "SEA_CHARGE_NAME", defaultValueFloat, "SEA_CHARGE_DESC");
+            }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SEA_KEEP_CHARGE_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SEA_KEEP_CHARGE_DESC");
+            defaultValueBool = false;
+            if (name.Exists &&
+                description.Exists)
+            {
+                keepSeaCharges = config.Bind("Seafarer", name, defaultValueBool, description);
+            }
+            else
+            {
+                keepSeaCharges = config.Bind("Seafarer", "SEA_KEEP_CHARGE_NAME", defaultValueBool, "SEA_KEEP_CHARGE_DESC");
+            }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SEA_CHARGE_COUNT_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SEA_CHARGE_COUNT_DESC");
+            defaulValueInt = 3;
+            if (name.Exists &&
+                description.Exists)
+            {
+                seaCharges = config.Bind("Seafarer", name, defaulValueInt, description);
+            }
+            else
+            {
+                seaCharges = config.Bind("Seafarer", "SEA_CHARGE_COUNT_NAME", defaulValueInt, "SEA_CHARGE_COUNT_DESC");
+            }
+
+            name = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SEA_SLOT_NAME");
+            description = new LocalisedString($"Mods.{CrestOptimizer.Id}", "SEA_SLOT_DESC");
+            defaultValueBool = false;
+            if (name.Exists &&
+                description.Exists)
+            {
+                seaReplaceTool = config.Bind("Seafarer", name, defaultValueBool, description);
+            }
+            else
+            {
+                seaReplaceTool = config.Bind("Seafarer", "SEA_SLOT_NAME", defaultValueBool, "SEA_SLOT_DESC");
             }
             #endregion
         }

@@ -2,7 +2,7 @@
 using GlobalSettings;
 using HarmonyLib;
 
-namespace CrestOptimizer.Helpers
+namespace CrestOptimizer.Helpers.HeroController_Other
 {
     [HarmonyPatch(typeof(HeroController), "DidAttack")]
     public static class HeroController_DidAttack

@@ -1,4 +1,14 @@
 # Changelog
+## 3.0.0
+- Added references to new features in DanielSteginkUtils
+- New features:
+	- Focus Bind for Hunter Crest
+	- Silk Damage Spawn and Multibinder Multiplier for Reaper Crest
+	- Critical Shield for Wanderer Crest
+	- Fury Damage and Extend Fury Time for Beast Crest
+	- Needle Silk for Shaman Crest
+	- Rend Charge Bonus, Keep Rend Charges, Rend Charge Count and Extra Blue Slot for Seafarer Crest
+
 ## 2.1.0
 - Bug fix so No Drop Bind doesn't break ground bind
 

@@ -5,7 +5,7 @@ using HutongGames.PlayMaker;
 using System.Collections;
 using UnityEngine;
 
-namespace CrestOptimizer.Helpers
+namespace CrestOptimizer.Helpers.FSM
 {
     [HarmonyPatch(typeof(FsmState), "OnExit")]
     public static class FsmState_OnExit
@@ -23,11 +23,7 @@ namespace CrestOptimizer.Helpers
         [HarmonyPostfix]
         public static void Postfix(FsmState __instance)
         {
-            //if (__instance.Fsm.Name.Equals("Bind"))
-            //{
-            //    CrestOptimizer.Instance.Log($"Exiting {__instance.Name} ({__instance.Fsm.Name})");
-            //}
-
+            // If Down Slash I-Frames is enabled, apply I-Frames at this point
             if (__instance.Name.Equals("SpinBall Antic") &&
                 __instance.Fsm.Name.Equals("Crest Attacks"))
             {
@@ -48,7 +44,7 @@ namespace CrestOptimizer.Helpers
             if (__instance.Name.Equals("End Bind") &&
                 __instance.Fsm.Name.Equals("Bind"))
             {
-                // If not, refund Silk if Witch Crest equipped and setting enabled
+                // If not, refund Silk if Witch Crest equipped and Refund Silk setting enabled
                 if (!masksHealed &&
                     ConfigSettings.refundSilk.Value &&
                     Gameplay.WitchCrest.IsEquipped)

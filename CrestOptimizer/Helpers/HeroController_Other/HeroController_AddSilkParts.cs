@@ -1,7 +1,7 @@
 ﻿using CrestOptimizer.Settings;
 using HarmonyLib;
 
-namespace CrestOptimizer.Helpers
+namespace CrestOptimizer.Helpers.HeroController_Other
 {
     [HarmonyPatch(typeof(HeroController), "AddSilkParts", new System.Type[] { typeof(int) })]
     public static class HeroController_AddSilkParts

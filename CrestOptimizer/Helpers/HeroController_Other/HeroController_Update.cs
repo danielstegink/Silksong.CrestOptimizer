@@ -5,7 +5,7 @@ using CrestOptimizer.Settings;
 using DanielSteginkUtils.Utilities;
 using System.Diagnostics;
 
-namespace CrestOptimizer.Helpers
+namespace CrestOptimizer.Helpers.HeroController_Other
 {
     [HarmonyPatch(typeof(HeroController), "Update")]
     public static class HeroController_Update
@@ -74,6 +74,28 @@ namespace CrestOptimizer.Helpers
                     cloaklessHealTimer.Stop();
                 }
             }
+
+            ToolCrest seafarerCrest = ToolItemManager.GetCrestByName("Seafarer");
+            if (seafarerCrest != null)
+            {
+                ToolItemType newType = ConfigSettings.seaReplaceTool.Value ? ToolItemType.Blue : ToolItemType.Yellow;
+                if (newType != seafarerCrest.Slots[6].Type)
+                {
+                    seafarerCrest.Slots[6].Type = newType;
+                    __instance.UpdateConfig();
+                }
+            }
+
+            seafarerCrest = ToolItemManager.GetCrestByName("Seafarer_v2");
+            if (seafarerCrest != null)
+            {
+                ToolItemType newType = ConfigSettings.seaReplaceTool.Value ? ToolItemType.Blue : ToolItemType.Yellow;
+                if (newType != seafarerCrest.Slots[6].Type)
+                {
+                    seafarerCrest.Slots[6].Type = newType;
+                    __instance.UpdateConfig();
+                }
+            }
         }
 
         /// <summary>
@@ -91,14 +113,14 @@ namespace CrestOptimizer.Helpers
                 return;
             }
 
-            GameObject bindEffects = UnityEngine.GameObject.Find("Bind Effects");
+            GameObject bindEffects = GameObject.Find("Bind Effects");
             if (bindEffects == null)
             {
                 //WitchBindExtended.Instance.Log("Error getting bind effects");
                 return;
             }
 
-            GameObject witchBind = UnityEngine.GameObject.Find("Witch Bind");
+            GameObject witchBind = GameObject.Find("Witch Bind");
             if (witchBind == null)
             {
                 //WitchBindExtended.Instance.Log("Error getting witch bind");

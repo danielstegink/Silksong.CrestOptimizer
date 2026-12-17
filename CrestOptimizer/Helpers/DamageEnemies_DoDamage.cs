@@ -1,5 +1,5 @@
-﻿using CrestOptimizer.Settings;
-using GlobalSettings;
+﻿using CrestOptimizer.Helpers.Support;
+using CrestOptimizer.Settings;
 using HarmonyLib;
 using UnityEngine;
 

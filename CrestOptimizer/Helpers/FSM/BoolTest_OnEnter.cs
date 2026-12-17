@@ -2,19 +2,16 @@
 using HarmonyLib;
 using HutongGames.PlayMaker.Actions;
 
-namespace CrestOptimizer.Helpers
+namespace CrestOptimizer.Helpers.FSM
 {
     [HarmonyPatch(typeof(BoolTest), "OnEnter")]
     public static class BoolTest_OnEnter
     {
-        /// <summary>
-        /// Stores if the up key was pressed
-        /// </summary>
-        private static bool upKeyPressed = false;
-
         [HarmonyPrefix]
-        public static void Prefix(BoolTest __instance)
+        public static void Prefix(BoolTest __instance, out bool __state)
         {
+            __state = __instance.boolVariable.Value;
+
             // If we're binding in the air and we have No Drop enabled, override the value
             if (IsShamanDropCheck(__instance) &&
                 ConfigSettings.noDropBind.Value)
@@ -23,13 +20,10 @@ namespace CrestOptimizer.Helpers
             }
 
             // If Craft Bind Default is enabled, invert the up-key check
-            if (IsCraftBindCheck(__instance))
+            if (IsCraftBindCheck(__instance) &&
+                ConfigSettings.craftBindDefault.Value)
             {
-                upKeyPressed = __instance.boolVariable.Value;
-                if (ConfigSettings.craftBindDefault.Value)
-                {
-                    __instance.boolVariable.Value = !__instance.boolVariable.Value;
-                }
+                __instance.boolVariable.Value = !__instance.boolVariable.Value;
             }
         }
 
@@ -38,17 +32,9 @@ namespace CrestOptimizer.Helpers
         /// </summary>
         /// <param name="__instance"></param>
         [HarmonyPostfix]
-        public static void Postfix(BoolTest __instance)
+        public static void Postfix(BoolTest __instance, bool __state)
         {
-            if (IsShamanDropCheck(__instance))
-            {
-                __instance.boolVariable.Value = HeroController.instance.IsShamanCrestEquipped();
-            }
-
-            if (IsCraftBindCheck(__instance))
-            {
-                __instance.boolVariable.Value = upKeyPressed;
-            }
+            __instance.boolVariable.Value = __state;
         }
 
         /// <summary>

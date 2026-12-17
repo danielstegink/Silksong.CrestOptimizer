@@ -1,7 +1,7 @@
 ﻿using CrestOptimizer.Settings;
 using HarmonyLib;
 
-namespace CrestOptimizer.Helpers
+namespace CrestOptimizer.Helpers.HeroController_Other
 {
     [HarmonyPatch(typeof(HeroController), "Start")]
     public static class HeroController_Start

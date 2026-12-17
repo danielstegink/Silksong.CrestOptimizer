@@ -2,6 +2,7 @@
 using GlobalSettings;
 using HarmonyLib;
 using UnityEngine;
+using DanielSteginkUtils.Utilities;
 
 namespace CrestOptimizer.Helpers
 {
@@ -11,20 +12,29 @@ namespace CrestOptimizer.Helpers
         [HarmonyPrefix]
         public static void Prefix(HealthManager __instance, ref HitInstance hitInstance)
         {
-            int defaultDamage = hitInstance.DamageDealt;
             if (Gameplay.CursedCrest.IsEquipped &&
                 (PlayerData.instance.health + PlayerData.instance.healthBlue) <= 2)
             {
-                float multiplier = ConfigSettings.fotfMultiplier.Value - 1;
-                int bonusDamage = (int)(multiplier * defaultDamage);
+                int bonusDamage = Calculations.GetBonusInt(hitInstance.DamageDealt, ConfigSettings.fotfMultiplier.Value - 1);
                 hitInstance.DamageDealt += bonusDamage;
             }
 
             if (Gameplay.CloaklessCrest.IsEquipped)
             {
-                float multiplier = ConfigSettings.punchBonus.Value - 1;
-                int bonusDamage = (int)(multiplier * defaultDamage);
+                int bonusDamage = Calculations.GetBonusInt(hitInstance.DamageDealt, ConfigSettings.punchBonus.Value - 1);
                 hitInstance.DamageDealt += bonusDamage;
+            }
+
+            if (hitInstance.Source.name.Equals("enemy damager"))
+            {
+                Transform transform = hitInstance.Source.transform;
+                transform = transform.parent;
+                if (transform != null &&
+                    transform.gameObject.name.Equals("Slash Tear Heavy"))
+                {
+                    int bonusDamage = Calculations.GetBonusInt(hitInstance.DamageDealt, ConfigSettings.rendChargeBonus.Value - 1);
+                    hitInstance.DamageDealt += bonusDamage;
+                }
             }
         }
 
@@ -36,7 +46,7 @@ namespace CrestOptimizer.Helpers
             {
                 int shards = 0;
                 int probability = ConfigSettings.scavengerChance.Value;
-                while (probability >= 100)
+                while (probability > 100)
                 {
                     shards++;
                     probability -= 100;
@@ -59,6 +69,21 @@ namespace CrestOptimizer.Helpers
                     AngleMax = 100
                 };
                 FlingUtils.SpawnAndFlingShellShards(config, __instance.transform, Vector3.zero);
+            }
+
+            if (Gameplay.WarriorCrest.IsEquipped &&
+                ConfigSettings.extendFuryTime.Value &&
+                HeroController.instance.WarriorState.IsInRageMode)
+            {
+                // Dealing damage extends the time by the same amount as if damage was taken
+                // But only up to the default maximum time
+                float timeLeft = HeroController.instance.warriorState.RageEffectTimeLeft;
+                timeLeft += Gameplay.WarriorRageDamagedRemoveTime;
+                HeroController.instance.warriorState.RageEffectTimeLeft = System.Math.Min(timeLeft, Gameplay.WarriorRageDuration);
+
+                timeLeft = HeroController.instance.warriorState.RageHealTimeLeft;
+                timeLeft += Gameplay.WarriorRageDamagedRemoveTime;
+                HeroController.instance.warriorState.RageHealTimeLeft = System.Math.Min(timeLeft, Gameplay.WarriorRageDuration + Gameplay.WarriorRageGraceTime);
             }
         }
     }

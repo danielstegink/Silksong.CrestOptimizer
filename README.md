@@ -24,20 +24,28 @@ Hunter Crest at Level 3
 The damage modifier applied by Focus with
 Hunter Crest at Level 3
 #### Lv 3 - Focus Hits (Enhanced)
-The number of hits required to achieve the second tier of 
-Focus with Hunter Crest at Level 3
+The number of hits required to achieve the second 
+tier of Focus with Hunter Crest at Level 3
 #### Lv 3 - Focus Modifier (Enhanced)
 The damage modifier applied by the second tier of
 Focus with Hunter Crest at Level 3
+#### Focus Bind
+Focus can be spent in place of Silk when binding. 
+Silk-to-Focus ratio can be customized in the Focus Bind
+Silk Cost setting
 
 ### Reaper Crest
 #### Silk Count
-Multiplies the number of Silk "fragments" produced
+Multiplies the number of Silk fragments produced
 by the Reaper Crest while in bind mode
 #### Silk Value
-Multiplies the value of the Silk "fragments". For
+Multiplies the value of the Silk fragments. For
 reference, by default it takes 3 fragments to gain
-1 point of Silk.
+1 point of Silk
+#### Silk Damage Spawn
+Causes Silk fragments to spawn when you take damage
+#### Multibinder Multiplier
+Multibinder can increase the duration of "Reaper mode"
 
 ### Wanderer Crest
 #### Critical Hit Chance
@@ -47,6 +55,9 @@ Multiplies the damage dealt by a critical hit
 #### Extra Red Slot
 Replaces the bottom yellow slot with a red slot,
 allowing for 2 attack tools to be equipped
+#### Critical Shield
+"Wanderer Mode" has a chance equal to its critical hit
+chance of blocking damage
 
 ### Beast Crest
 #### Down Slash I-Frames
@@ -65,7 +76,11 @@ Increases the range of the up slash
 - NOTE: I am aware that in the code I multiply the
 x & y scales by the opposite config scales. This is on
 purpose so the x-multiplier affects the horizontal 
-scale, and vice versa.
+scale, and vice versa
+#### Fury Damage
+The damage modifier applied by "Fury Mode"
+#### Extend Fury Time
+Dealing damage with the needle extends "Fury Mode"
 
 ### Cursed Crest
 #### Fury of the Cursed
@@ -105,6 +120,9 @@ mid-air binds
 Converts needle attacks into Silk Skills, causing them to
 give no more Silk, but synergize with Shaman Crest and 
 Volt Filament
+#### Needle Silk
+The amount of Silk produced by hitting an enemy with 
+the Needle
 
 ### Cloakless Crest
 #### Damage Bonus
@@ -116,5 +134,18 @@ Movement speed modifier
 #### Passive Healing
 Regenerates 1 Mask every few seconds
 
+### Seafarer Crest
+#### Rend Charge Bonus
+The damage modifier applied by Rend Charges
+#### Keep Rend Charges
+Keep Rend Charges after taking damage
+#### Rend Charge Count
+Number of Rend Charges
+#### Extra Blue Slot
+Replaces one of the yellow slots with a blue slot
+
 ## Special Thanks
-MsGreen419 for the original mod idea
+- MsGreen419 for the original mod idea and various 
+features
+- DamageMaximo for feature ideas
+- riley-9054 for feature ideas
